@@ -60,17 +60,40 @@ p.lead{color:var(--muted);text-align:center;margin-bottom:22px}
 .item p{font-size:15px;color:var(--muted)}
 .tag{display:inline-block;background:var(--soft);color:var(--red);font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;margin-bottom:4px}
 .bonus .tag{background:#e6f4ec;color:var(--green)}
+/* 6. tudo o que vai receber: azul de confiança */
+.receber{background:linear-gradient(180deg,#eaf3ff 0%,#f5f9ff 100%)}
+.receber h2{color:#0f3d75}
+.receber .lead{color:#3f5f84}
+.receber .item{border:1px solid #cfe0f7;border-left:5px solid #1f6fd1;box-shadow:0 2px 8px rgba(31,111,209,.08)}
+.receber .item img{border-color:#cfe0f7}
+.receber .tag{background:#dbe9fd;color:#134a91}
+.receber .selo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-size:14px;font-weight:700;color:#134a91}
+.receber .selo svg{flex:none}
 
 /* comparativo */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.compare div{border-radius:12px;padding:16px;text-align:center}
-.compare .bad{background:#fff;border:1px solid var(--line)}
-.compare .good{background:var(--soft);border:2px solid var(--red)}
-.compare .price{font-size:24px;font-weight:800;margin:6px 0}
-.compare ul{list-style:none;font-size:14px;color:var(--muted);text-align:left;display:grid;gap:6px;margin-top:8px}
+/* comparativo: oferta em destaque */
+.oferta{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.oferta:before{content:"";position:absolute;inset:-40% -30% auto auto;width:360px;height:360px;background:radial-gradient(circle,rgba(214,40,57,.35),transparent 65%);pointer-events:none}
+.oferta h2{color:#fff}
+.oferta .lead{color:#c9d6de}
+.caro{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.caro b{display:block;font-size:15px}
+.caro span{font-size:13px;color:#aebcc5}
+.caro .riscado{font-size:22px;font-weight:800;color:#aebcc5;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;white-space:nowrap}
+.seta{text-align:center;font-size:13px;font-weight:800;letter-spacing:.08em;color:#ffd166;margin:12px 0}
+.ganha{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:30px 20px 22px;text-align:center;border:3px solid var(--red);box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 6px rgba(214,40,57,.18)}
+.ganha .fita{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#ffd166;color:#3a2a00;font-weight:900;font-size:13px;padding:6px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.ganha .nome{font-size:15px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.ganha .grande{font-size:54px;font-weight:900;line-height:1;margin:8px 0 2px;letter-spacing:-.02em}
+.ganha .grande small{font-size:22px;vertical-align:top;margin-right:2px}
+.ganha .por{font-size:14px;color:var(--muted);margin-bottom:12px}
+.ganha .por b{color:var(--green)}
+.ganha ul{list-style:none;text-align:left;display:grid;gap:8px;margin:0 0 18px;font-size:15px}
+.ganha li:before{content:"✓";display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:900;margin-right:8px}
 
 /* 8. planos */
-.plans{display:grid;gap:18px}
+.plans{display:grid;gap:26px}
+#planos h2{margin-bottom:30px}
 .plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;text-align:center}
 .plan ul{list-style:none;text-align:left;display:grid;gap:8px;margin:14px 0 18px;font-size:15px}
 .plan li:before{content:"✓ ";color:var(--green);font-weight:800}
@@ -79,10 +102,21 @@ p.lead{color:var(--muted);text-align:center;margin-bottom:22px}
 .plan .old{text-decoration:line-through;color:var(--muted);font-size:15px}
 .plan .now{font-size:40px;font-weight:900;line-height:1.1}
 .plan .save{display:inline-block;background:#e6f4ec;color:var(--green);font-weight:800;font-size:13px;padding:4px 10px;border-radius:20px;margin-top:6px}
-.plan.basic{filter:grayscale(1);opacity:.85}
-.plan.basic .btn{background:#6c7a82;box-shadow:0 6px 0 #4d5a61}
-.plan.full{border:3px solid var(--red);position:relative;padding-top:30px}
-.plan.full .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:5px 14px;border-radius:20px;white-space:nowrap}
+.plan.basic{filter:grayscale(1);opacity:.8;width:88%;margin:0 auto;padding:16px 16px 18px}
+.plan.basic h3{font-size:16px}
+.plan.basic ul{font-size:13.5px;gap:6px;margin:10px 0 12px}
+.plan.basic .now{font-size:28px}
+.plan.basic .btn{background:#6c7a82;box-shadow:0 5px 0 #4d5a61;font-size:15px;padding:13px 16px}
+.plan.full{border:3px solid var(--red);position:relative;padding:34px 20px 24px;box-shadow:0 16px 36px rgba(214,40,57,.22);background:linear-gradient(180deg,#fff5f6 0%,#fff 38%)}
+.plan.full h3{font-size:22px}
+.plan.full .now{font-size:52px}
+.plan.full .cada{font-size:14px;color:var(--muted);margin-top:4px}
+.plan.full .cada b{color:var(--green)}
+.plan.full .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:13px;font-weight:900;padding:6px 16px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 10px rgba(214,40,57,.35)}
+.plan.full .btn{font-size:20px;padding:19px 20px;animation:pulsa 2.2s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.plan.full .btn{animation:none}}
+.plan.full .gar{font-size:13px;color:var(--muted);margin-top:12px}
 .plan .mock{width:70%;margin:12px auto 0}
 
 /* garantia */
@@ -177,12 +211,14 @@ footer .brandf{color:#fff;font-weight:800;font-size:15px}
 </section>
 
 <!-- 6. TUDO O QUE VAI RECEBER -->
-<section class="alt">
+<section class="receber">
   <div class="wrap">
     <h2>Tudo o que você vai receber</h2>
+    <p class="lead">Material conferido em bula oficial, pronto para consultar no plantão.</p>
     <div class="item"><img src="img/thumb-capa.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">PRINCIPAL</span><h3>Sala Vermelha Fácil</h3><p>O mapa visual das drogas de emergência e UTI, uma ficha por droga, organizado por classe.</p></div></div>
     <div class="item"><img src="img/thumb-ficha-1.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">ÍNDICE RÁPIDO</span><h3>Índice por classe e por nome</h3><p>Ache qualquer droga em segundos, pelo nome ou pela classe.</p></div></div>
     <div class="item"><img src="img/thumb-ficha-2.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">FORMATO</span><h3>PDF vertical para celular</h3><p>Feito para ler na tela do celular e também para imprimir.</p></div></div>
+    <p class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Acesso imediato e 7 dias de garantia</p>
   </div>
 </section>
 
@@ -197,13 +233,24 @@ footer .brandf{color:#fff;font-weight:800;font-size:15px}
 </section>
 
 <!-- COMPARATIVO ALTERNATIVA CARA × PRODUTO -->
-<section class="alt">
-  <div class="wrap">
+<section class="oferta">
+  <div class="wrap" style="position:relative">
     <h2>Quanto você pagaria por isso?</h2>
-    <p class="lead">Um guia de bolso impresso de medicamentos custa a partir de R$79,90 e não é focado na sala vermelha.</p>
-    <div class="compare">
-      <div class="bad"><b>Guia impresso</b><div class="price">R$79,90</div><ul><li>Espera a entrega</li><li>Centenas de remédios de rotina</li><li>Sem foco na emergência</li></ul></div>
-      <div class="good"><b>Sala Vermelha Fácil</b><div class="price">R$24,90</div><ul><li>Acesso na hora</li><li>Só as drogas da sala vermelha</li><li>Visual, no celular</li></ul></div>
+    <p class="lead">Um guia de bolso impresso de medicamentos custa a partir de R$79,90, demora para chegar e não é focado na sala vermelha.</p>
+    <div class="caro"><div><b>Guia de bolso impresso</b><span>espera a entrega, centenas de remédios de rotina</span></div><div class="riscado">R$79,90</div></div>
+    <div class="seta">HOJE VOCÊ LEVA POR</div>
+    <div class="ganha">
+      <span class="fita">QUASE 70% MAIS BARATO</span>
+      <div class="nome">Sala Vermelha Fácil completo</div>
+      <div class="grande"><small>R$</small>24,90</div>
+      <p class="por">menos de <b>R$0,72 por droga</b>, pagamento único</p>
+      <ul>
+        <li>Acesso na hora, no celular</li>
+        <li>Só as drogas da sala vermelha, conferidas em bula</li>
+        <li>Mapas por situação: PCR e intubação</li>
+        <li>3 bônus inclusos</li>
+      </ul>
+      <a class="btn" href="#planos">Quero por R$24,90</a>
     </div>
   </div>
 </section>
@@ -213,21 +260,8 @@ footer .brandf{color:#fff;font-weight:800;font-size:15px}
   <div class="wrap">
     <h2>Escolha o seu plano</h2>
     <div class="plans">
-      <div class="plan basic">
-        <h3>Plano Básico</h3>
-        <ul>
-          <li>Sala Vermelha Fácil (PDF)</li>
-          <li>Índice por classe e por nome</li>
-          <li class="no">Checklist do carrinho de emergência</li>
-          <li class="no">Tabela princípio ativo × nome comercial</li>
-          <li class="no">Guia visual de cálculo de gotejamento</li>
-        </ul>
-        <div class="now">R$12,90</div>
-        <p style="font-size:13px;color:var(--muted);margin:4px 0 16px">pagamento único</p>
-        <a class="btn" href="#checkout-basico">Quero só o básico</a>
-      </div>
       <div class="plan full">
-        <span class="badge">MAIS ESCOLHIDO</span>
+        <span class="badge">MELHOR CUSTO-BENEFÍCIO</span>
         <h3>Plano Completo</h3>
         <img class="mock" src="img/mockup.webp" width="660" height="660" alt="Plano completo: mapa e bônus" loading="lazy">
         <ul>
@@ -240,8 +274,23 @@ footer .brandf{color:#fff;font-weight:800;font-size:15px}
         <div class="old">De R$67,00</div>
         <div class="now">R$24,90</div>
         <span class="save">Você economiza R$42,10</span>
-        <p style="font-size:13px;color:var(--muted);margin:8px 0 16px">pagamento único</p>
+        <p class="cada">menos de <b>R$0,72 por droga</b>, pagamento único</p>
+        <p style="margin:16px 0 0"></p>
         <a class="btn" href="#checkout-completo">Quero o plano completo<small>acesso imediato no seu e-mail</small></a>
+        <p class="gar">7 dias de garantia. Não gostou, devolvemos 100%.</p>
+      </div>
+      <div class="plan basic">
+        <h3>Plano Básico</h3>
+        <ul>
+          <li>Sala Vermelha Fácil (PDF)</li>
+          <li>Índice por classe e por nome</li>
+          <li class="no">Checklist do carrinho de emergência</li>
+          <li class="no">Tabela princípio ativo × nome comercial</li>
+          <li class="no">Guia visual de cálculo de gotejamento</li>
+        </ul>
+        <div class="now">R$12,90</div>
+        <p style="font-size:13px;color:var(--muted);margin:4px 0 16px">pagamento único</p>
+        <a class="btn" href="#checkout-basico">Quero só o básico</a>
       </div>
     </div>
   </div>

@@ -3,254 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sala Vermelha Fácil | O mapa visual das drogas de emergência e UTI</title>
-<meta name="description" content="Uma ficha visual por droga da sala vermelha: classe, para que serve, preparo e cuidados de enfermagem. Consulte no celular, em segundos.">
+<title>Guia Fácil da Sala Vermelha | O mapa visual dos medicamentos de emergência e UTI</title>
+<meta name="description" content="Uma ficha visual por medicamento da sala vermelha: para que serve, preparo, administração e cuidados de enfermagem. Consulte no celular, em segundos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/mockup.webp">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--red:#d62839;--red-d:#a91d2b;--ink:#12303f;--muted:#5b6b75;--bg:#fbfbfd;--card:#fff;--line:#e7e3de;--soft:#fdecee;--green:#1f8a5b}
+:root{--y:#ffdc00;--y-d:#c9a800;--dark:#111;--ink:#1a1a1a;--txt:#444;--muted:#777;--cream:#f9f9f6;--line:#ececec;--red:#d62839;--teal:#11545e;--green:#16a34a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
-.wrap{max-width:560px;margin:0 auto;padding:0 20px}
-section{padding:44px 0}
-h2{font-size:26px;line-height:1.2;margin-bottom:14px;text-align:center}
-h3{font-size:19px;line-height:1.3}
-p.lead{color:var(--muted);text-align:center;margin-bottom:22px}
-.btn{display:block;width:100%;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px 20px;border-radius:12px;box-shadow:0 6px 0 var(--red-d);transition:transform .1s}
-.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red-d)}
-.btn small{display:block;font-weight:500;font-size:13px;opacity:.9;margin-top:2px}
-.alt{background:#eef0f1}
+h1,h2,h3,.ff{font-family:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+.wrap{max-width:540px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.cream{background:var(--cream)}
+.dark{background:var(--dark);color:#cfcfcf}
+.dark h2,.dark h3{color:#fff}
+.eyebrow{display:block;text-align:center;font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.dark .eyebrow{color:var(--y)}
+h2{font-size:25px;line-height:1.2;font-weight:800;text-align:center;margin-bottom:12px}
+.lead{text-align:center;color:var(--muted);margin-bottom:28px}
+.dark .lead{color:#a8a8a8}
+.mark{background:var(--y);color:var(--ink);padding:0 6px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn{display:block;width:100%;text-align:center;background:var(--y);color:var(--ink);text-decoration:none;font-family:Poppins,sans-serif;font-weight:900;font-size:17px;padding:16px 26px;border-radius:999px;box-shadow:0 4px 0 var(--y-d),0 6px 20px rgba(255,220,0,.35);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--y-d)}
+.safe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+.dark .safe{color:#9a9a9a}
+.ic{flex:none}
 
-/* 1. venda imediata */
-.topbar{background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:6px 12px}
-.hero{padding:12px 0 28px;text-align:center}
-.brand{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
-.hero h1{font-size:24px;line-height:1.16;margin-bottom:6px}
-.hero h1 em{font-style:normal;color:var(--red)}
-.hero .mock{width:min(72%,44vh);max-width:330px;margin:0 auto 6px}
-.hero p{color:var(--muted);font-size:15px;line-height:1.4;margin-bottom:12px}
-.trust{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:8px 12px}
+.topbar b{color:var(--y)}
 
-/* 2. demonstrativo: carrossel */
-.carousel{position:relative;overflow:hidden;border-radius:14px;background:#fff;border:1px solid var(--line);touch-action:pan-y}
+/* 1. hero */
+.hero{padding:12px 0 34px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff7cc;color:#5c4b00;border:1px solid #f3e08a;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.hero h1{font-size:26px;line-height:1.22;font-weight:800;margin-bottom:6px}
+.hero .mock{width:min(76%,38vh);max-width:340px;margin:2px auto 2px}
+@media (max-height:700px){.hero h1{font-size:22px;line-height:1.2}.hero .mock{width:min(70%,33vh)}.hero p.sub{font-size:14.5px;margin-bottom:10px}.hero .btn{padding:14px 22px}}
+.hero p.sub{color:var(--txt);font-size:15.5px;line-height:1.45;margin-bottom:14px}
+
+/* 2. por dentro */
+.carousel{position:relative;overflow:hidden;touch-action:pan-y;border-radius:18px}
 .track{display:flex;transition:transform .6s ease}
-.slide{flex:0 0 100%;width:100%;padding:14px;display:flex;justify-content:center;align-items:center}
-.slide img{border-radius:8px;width:auto;max-width:100%;max-height:min(560px,70vh);height:auto}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c9cfd3;cursor:pointer;padding:0}
-.dots button.on{background:var(--red)}
-.hint{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+.slide{flex:0 0 100%;width:100%;display:flex;justify-content:center;align-items:center;padding:4px}
+.slide img{border-radius:12px;width:auto;max-width:100%;max-height:min(620px,72vh);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:#444;cursor:pointer;padding:0;transition:width .3s}
+.dots button.on{background:var(--y);width:22px;border-radius:6px}
+.hint{text-align:center;font-size:13px;color:#8a8a8a;margin-top:10px}
+.after{margin-top:28px}
 
-/* listas */
-.list{list-style:none;display:grid;gap:12px}
-.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 48px;position:relative}
-.list li:before{content:"";position:absolute;left:16px;top:17px;width:20px;height:20px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.list li b{display:block}
-.list.pain li:before{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v6M10 14.5v.5' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+/* organização do guia */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.cat .dot{width:40px;height:40px;border-radius:12px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;color:#fff}
+.cat b{display:block;font-family:Poppins,sans-serif;font-size:14px;color:var(--ink);line-height:1.25}
+.cat span{font-size:12px;color:var(--muted)}
+.total{margin-top:14px;border:2px dashed #d8d8d8;border-radius:16px;padding:16px;text-align:center;font-size:15px}
+.total b{color:var(--ink)}
+
+/* 3. benefícios */
+.cards{display:grid;gap:12px}
+.card{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.card .bx{flex:none;width:42px;height:42px;border-radius:12px;background:#fff7cc;color:#6b5600;display:flex;align-items:center;justify-content:center}
+.card h3{font-size:16px;line-height:1.3;margin-bottom:2px}
+.card p{font-size:14.5px;color:var(--muted)}
 
 /* 4. urgência */
-.urg{background:var(--ink);color:#fff;text-align:center}
-.urg h2{color:#fff}
-.urg p{opacity:.85;margin-bottom:20px}
+.urg{text-align:center;padding:44px 0}
+.urg p{color:#bdbdbd;margin-bottom:22px}
 
-/* 6/7 entrega e bônus */
-.item{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
-.item img{width:84px;flex:none;border-radius:6px;border:1px solid var(--line)}
-.item p{font-size:15px;color:var(--muted)}
-.tag{display:inline-block;background:var(--soft);color:var(--red);font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;margin-bottom:4px}
-.bonus .tag{background:#e6f4ec;color:var(--green)}
-/* 6. tudo o que vai receber: azul de confiança */
-.receber{background:linear-gradient(180deg,#eaf3ff 0%,#f5f9ff 100%)}
-.receber h2{color:#0f3d75}
-.receber .lead{color:#3f5f84}
-.receber .item{border:1px solid #cfe0f7;border-left:5px solid #1f6fd1;box-shadow:0 2px 8px rgba(31,111,209,.08)}
-.receber .item img{border-color:#cfe0f7}
-.receber .tag{background:#dbe9fd;color:#134a91}
-.receber .selo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-size:14px;font-weight:700;color:#134a91}
-.receber .selo svg{flex:none}
+/* 5. para quem */
+.quem .card .bx{background:#fdecee;color:var(--red)}
+
+/* 6. o que recebe */
+.rec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.rec img{width:74px;flex:none;border-radius:8px;border:1px solid var(--line)}
+.rec .t{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+.rec h3{font-size:16px;line-height:1.3}
+.rec p{font-size:14px;color:var(--muted)}
+
+/* 7. bônus */
+.bonus{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:20px;padding:22px 20px;margin-bottom:16px}
+.bonus .tagb{display:inline-block;background:var(--y);color:var(--ink);font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.bonus .icb{width:52px;height:52px;border-radius:14px;background:#2a2a2a;color:var(--y);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.bonus h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+.bonus p{color:#a8a8a8;font-size:14.5px;margin-bottom:14px}
+.bonus .val{display:flex;align-items:center;gap:10px;font-size:14px}
+.bonus .val s{color:#777}
+.gratis{background:#dcfce7;color:#15803d;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
 
 /* comparativo */
-/* comparativo: oferta em destaque */
-.oferta{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.oferta:before{content:"";position:absolute;inset:-40% -30% auto auto;width:360px;height:360px;background:radial-gradient(circle,rgba(214,40,57,.35),transparent 65%);pointer-events:none}
-.oferta h2{color:#fff}
-.oferta .lead{color:#c9d6de}
-.caro{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.caro b{display:block;font-size:15px}
-.caro span{font-size:13px;color:#aebcc5}
-.caro .riscado{font-size:22px;font-weight:800;color:#aebcc5;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;white-space:nowrap}
-.seta{text-align:center;font-size:13px;font-weight:800;letter-spacing:.08em;color:#ffd166;margin:12px 0}
-.ganha{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:30px 20px 22px;text-align:center;border:3px solid var(--red);box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 6px rgba(214,40,57,.18)}
-.ganha .fita{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#ffd166;color:#3a2a00;font-weight:900;font-size:13px;padding:6px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.ganha .nome{font-size:15px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
-.ganha .grande{font-size:54px;font-weight:900;line-height:1;margin:8px 0 2px;letter-spacing:-.02em}
-.ganha .grande small{font-size:22px;vertical-align:top;margin-right:2px}
-.ganha .por{font-size:14px;color:var(--muted);margin-bottom:12px}
-.ganha .por b{color:var(--green)}
-.ganha ul{list-style:none;text-align:left;display:grid;gap:8px;margin:0 0 18px;font-size:15px}
-.ganha li:before{content:"✓";display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:900;margin-right:8px}
+.comp{display:grid;gap:12px}
+.cbox{border-radius:18px;padding:18px}
+.cbox.caro{background:#fff;border:1px solid var(--line)}
+.cbox.nosso{background:#fffbe0;border:2px solid var(--y);box-shadow:0 10px 30px rgba(201,168,0,.18)}
+.cbox h3{font-size:16px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cbox h3 .pr{white-space:nowrap}
+.cbox.caro .pr{color:#999;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.cbox ul{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.cbox li{display:flex;gap:8px;align-items:flex-start}
+.cbox li svg{margin-top:3px}
 
 /* 8. planos */
-.plans{display:grid;gap:26px}
-#planos h2{margin-bottom:30px}
-.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;text-align:center}
-.plan ul{list-style:none;text-align:left;display:grid;gap:8px;margin:14px 0 18px;font-size:15px}
-.plan li:before{content:"✓ ";color:var(--green);font-weight:800}
-.plan li.no{color:#9aa4aa}
-.plan li.no:before{content:"✕ ";color:#b5bcc0}
-.plan .old{text-decoration:line-through;color:var(--muted);font-size:15px}
-.plan .now{font-size:40px;font-weight:900;line-height:1.1}
-.plan .save{display:inline-block;background:#e6f4ec;color:var(--green);font-weight:800;font-size:13px;padding:4px 10px;border-radius:20px;margin-top:6px}
-.plan.basic{filter:grayscale(1);opacity:.8;width:88%;margin:0 auto;padding:16px 16px 18px}
-.plan.basic h3{font-size:16px}
-.plan.basic ul{font-size:13.5px;gap:6px;margin:10px 0 12px}
-.plan.basic .now{font-size:28px}
-.plan.basic .btn{background:#6c7a82;box-shadow:0 5px 0 #4d5a61;font-size:15px;padding:13px 16px}
-.plan.full{border:3px solid var(--red);position:relative;padding:34px 20px 24px;box-shadow:0 16px 36px rgba(214,40,57,.22);background:linear-gradient(180deg,#fff5f6 0%,#fff 38%)}
-.plan.full h3{font-size:22px}
-.plan.full .now{font-size:52px}
-.plan.full .cada{font-size:14px;color:var(--muted);margin-top:4px}
-.plan.full .cada b{color:var(--green)}
-.plan.full .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:13px;font-weight:900;padding:6px 16px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 10px rgba(214,40,57,.35)}
-.plan.full .btn{font-size:20px;padding:19px 20px;animation:pulsa 2.2s ease-in-out infinite}
-@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){.plan.full .btn{animation:none}}
-.plan.full .gar{font-size:13px;color:var(--muted);margin-top:12px}
-.plan .mock{width:70%;margin:12px auto 0}
+.valor{background:#fff;border:3px solid var(--y);border-radius:24px;padding:22px 20px 24px;box-shadow:0 18px 40px rgba(201,168,0,.2);text-align:center;position:relative}
+.valor .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--dark);color:var(--y);font-family:Poppins,sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.valor h3{font-size:20px;margin:8px 0 10px}
+.valor .mockp{width:84%;margin:0 auto 12px}
+.fmt{display:inline-flex;align-items:center;gap:6px;background:#eef4ff;color:#1d4ed8;border:1px solid #cfdcfb;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.de{color:var(--muted);font-size:15px}
+.de s{color:#999}
+.preco{font-family:Poppins,sans-serif;font-weight:900;color:var(--ink);font-size:56px;line-height:1.05;letter-spacing:-.02em;margin:2px 0}
+.preco small{font-size:24px;vertical-align:top;margin-right:2px}
+.unico{font-size:13.5px;color:var(--muted)}
+.econ{display:inline-block;background:#dcfce7;color:#15803d;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;margin:8px 0 4px}
+.gar7{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--green);font-weight:700;font-size:14px;margin:6px 0 16px}
+.resumo{border-top:1px solid var(--line);padding-top:14px;text-align:left;margin-bottom:18px}
+.resumo .rt{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.resumo li{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f2f2f2;font-size:14.5px;color:var(--ink);font-weight:600}
+.resumo li span{display:flex;gap:8px;align-items:flex-start}
+.resumo li span svg{margin-top:3px}
+.resumo li s{color:#aaa;font-weight:500;white-space:nowrap}
+.basico{width:90%;margin:30px auto 0;background:#f4f4f4;border:1px solid #e2e2e2;border-radius:18px;padding:18px 16px;text-align:center;filter:grayscale(1);opacity:.85}
+.basico h3{font-size:16px;margin-bottom:8px}
+.basico ul{list-style:none;text-align:left;display:grid;gap:5px;font-size:13.5px;margin-bottom:10px}
+.basico li.no{color:#9a9a9a;text-decoration:line-through}
+.basico .preco{font-size:30px}
+.basico .btn{background:#d9d9d9;box-shadow:0 3px 0 #b5b5b5;font-size:15px;padding:12px 16px;margin-top:10px}
 
 /* garantia */
-.guarantee{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.seal{flex:none;width:86px;height:86px;border-radius:50%;background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1}
-.seal span{font-size:30px}
-.seal small{font-size:11px;margin-top:3px}
+.gar{display:flex;gap:16px;align-items:center;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:20px;padding:20px}
+.selo{flex:none;width:88px;height:88px;border-radius:50%;background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:900;line-height:1;box-shadow:0 0 0 6px #dcfce7}
+.selo span{font-size:32px}
+.selo small{font-size:11px;margin-top:3px}
+.gar h3{font-size:18px;margin-bottom:4px}
+.gar p{font-size:14.5px}
+
+/* entrega */
+.passos{display:grid;gap:12px}
+.passo{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.passo .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--y);color:var(--ink);font-family:Poppins,sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center}
+.passo h3{font-size:16px;margin-bottom:2px}
+.passo p{font-size:14.5px;color:var(--muted)}
 
 /* 9. FAQ */
-details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700;padding:16px 44px 16px 16px;list-style:none;position:relative}
+details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--ink);padding:16px 46px 16px 16px;list-style:none;position:relative;font-size:15.5px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";position:absolute;right:16px;top:12px;font-size:22px;color:var(--red)}
+summary:after{content:"+";position:absolute;right:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
 details[open] summary:after{content:"–"}
-details p{padding:0 16px 16px;color:var(--muted);font-size:15px}
+details p{padding:0 16px 16px;color:var(--txt);font-size:15px}
+
+/* CTA final */
+.final{text-align:center}
+.checks{list-style:none;display:grid;gap:10px;text-align:left;margin:0 auto 24px;max-width:420px}
+.checks li{display:flex;gap:10px;align-items:flex-start;color:#e5e5e5;font-size:15px}
+.checks li svg{margin-top:3px}
 
 /* 10. rodapé */
-footer{background:var(--ink);color:#cfd8dc;text-align:center;font-size:13px;padding:30px 0}
-footer a{color:#fff}
-footer nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:10px 0}
-footer .brandf{color:#fff;font-weight:800;font-size:15px}
+footer{background:#0a0a0a;color:#8f8f8f;text-align:center;font-size:12.5px;padding:34px 0 40px;line-height:1.6}
+footer .bf{font-family:Poppins,sans-serif;color:#fff;font-weight:800;font-size:16px;margin-bottom:8px}
+footer nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:12px 0}
+footer a{color:#e5e5e5}
+footer p{margin-top:8px}
 </style>
 </head>
 <body>
 
+<div class="topbar">Oferta especial com bônus válida <b>somente hoje</b></div>
+
 <!-- 1. VENDA IMEDIATA -->
-<div class="topbar">Oferta especial válida hoje</div>
 <header class="hero">
   <div class="wrap">
-    <span class="brand">Sala Vermelha Fácil</span>
-    <h1>Consulte qualquer droga da sala vermelha <em>em segundos</em>, direto no celular</h1>
-    <img class="mock" src="img/mockup.webp" width="660" height="660" alt="Sala Vermelha Fácil: capa e fichas do mapa visual das drogas de emergência e UTI" fetchpriority="high">
-    <p>Uma ficha visual por droga: classe, para que serve, preparo e cuidados de enfermagem.</p>
-    <a class="btn" href="#planos">Quero o meu mapa</a>
-    <div class="trust"><span>Acesso imediato</span><span>Pagamento único</span><span>30 dias de garantia</span></div>
+    <span class="pill"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Para enfermagem de PS, UTI e sala vermelha</span>
+    <h1>Consulte qualquer medicamento da sala vermelha <span class="mark">em segundos</span>, direto no celular</h1>
+    <img class="mock" src="img/mockup.webp" width="660" height="660" alt="Guia Fácil da Sala Vermelha: capa e páginas do guia visual" fetchpriority="high">
+    <p class="sub">Uma ficha visual por medicamento: para que serve, preparo, como administrar e cuidados de enfermagem.</p>
+    <a class="btn" href="#planos">Quero meu guia agora</a>
+    <p class="safe"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura · 30 dias de garantia</p>
   </div>
 </header>
 
 <!-- 2. DEMONSTRATIVO -->
-<section class="alt" id="por-dentro">
+<section class="dark" id="por-dentro">
   <div class="wrap">
-    <h2>Veja o mapa por dentro</h2>
-    <p class="lead">Cada droga em uma página, sempre no mesmo lugar. Você bate o olho e acha.</p>
+    <span class="eyebrow">O guia por dentro</span>
+    <h2>Veja como o guia é por dentro</h2>
+    <p class="lead">Cada medicamento em uma página, sempre na mesma ordem. Você bate o olho e acha.</p>
     <div class="carousel" id="carousel">
       <div class="track" id="track">
-        <div class="slide"><img src="img/capa.webp" width="600" height="900" alt="Capa do Sala Vermelha Fácil" loading="lazy"></div>
-        <div class="slide"><img src="img/ficha-1.webp" width="600" height="900" alt="Ficha visual de uma droga de emergência" loading="lazy"></div>
-        <div class="slide"><img src="img/ficha-2.webp" width="600" height="900" alt="Ficha visual de uma droga vasoativa" loading="lazy"></div>
-        <div class="slide"><img src="img/ficha-3.webp" width="600" height="900" alt="Ficha visual de uma droga de sedação" loading="lazy"></div>
+        <div class="slide"><img src="img/pag-indice.webp" width="600" height="1298" alt="Índice do guia separado por cor" loading="lazy"></div>
+        <div class="slide"><img src="img/pag-pcr.webp" width="600" height="1298" alt="Mapa da parada cardíaca" loading="lazy"></div>
+        <div class="slide"><img src="img/pag-adrenalina.webp" width="600" height="1298" alt="Ficha da adrenalina" loading="lazy"></div>
+        <div class="slide"><img src="img/pag-noradrenalina.webp" width="600" height="1298" alt="Ficha da noradrenalina" loading="lazy"></div>
+        <div class="slide"><img src="img/pag-iot.webp" width="600" height="1298" alt="Mapa da intubação" loading="lazy"></div>
+        <div class="slide"><img src="img/pag-midazolam.webp" width="600" height="1298" alt="Ficha do midazolam" loading="lazy"></div>
+        <div class="slide"><img src="img/pag-potassio.webp" width="600" height="1298" alt="Ficha do cloreto de potássio" loading="lazy"></div>
       </div>
     </div>
     <div class="dots" id="dots"></div>
     <p class="hint">Segure com o dedo para pausar</p>
+    <div class="after"><a class="btn" href="#planos">Quero meu guia agora</a></div>
+  </div>
+</section>
+
+<!-- ORGANIZAÇÃO DO GUIA -->
+<section class="cream">
+  <div class="wrap">
+    <span class="eyebrow">Organização do guia</span>
+    <h2>O que você vai encontrar dentro do guia</h2>
+    <p class="lead">Os medicamentos são separados por cor, do jeito que aparecem no plantão.</p>
+    <div class="grid">
+      <div class="cat"><div class="dot" style="background:#12303f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><b>Mapas por situação</b><span>PCR e intubação</span></div>
+      <div class="cat"><div class="dot" style="background:#D62839"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><b>Parada e arritmias</b><span>adrenalina, amiodarona</span></div>
+      <div class="cat"><div class="dot" style="background:#E2620C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div><b>Vasoativos</b><span>noradrenalina e outros</span></div>
+      <div class="cat"><div class="dot" style="background:#6E3AA0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7"/><path d="M8 10h8l-1 11H9z"/></svg></div><b>Intubação</b><span>etomidato, rocurônio</span></div>
+      <div class="cat"><div class="dot" style="background:#1F6FD1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><b>Sedação e analgesia</b><span>midazolam, fentanil</span></div>
+      <div class="cat"><div class="dot" style="background:#C99A00"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3l1.5 2v13a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V7L10 5z"/><path d="M8.5 12h7"/></svg></div><b>Eletrólitos e glicemia</b><span>cloreto de potássio</span></div>
+    </div>
+    <div class="total">No total, <b>35 fichas de medicamentos</b> e <b>5 mapas por situação</b>, todos conferidos em bula oficial.</div>
   </div>
 </section>
 
 <!-- 3. BENEFÍCIOS -->
 <section>
   <div class="wrap">
+    <span class="eyebrow">Por que funciona</span>
     <h2>O que muda no seu plantão</h2>
-    <ul class="list">
-      <li><b>Consulta em segundos</b>Abre no celular, acha a droga pelo índice e confere o que precisa sem sair do lado do paciente.</li>
-      <li><b>Tudo no mesmo lugar</b>Classe, para que serve, apresentação, preparo e o que observar, sempre na mesma ordem em todas as fichas.</li>
-      <li><b>Visual, sem textão</b>Feito para ler rápido, com cores e ícones. Nada de apostila de 200 páginas.</li>
-      <li><b>Segurança para não depender do colega</b>Você confere sozinho antes de preparar, em vez de perguntar de novo e ficar com vergonha.</li>
-      <li><b>Celular ou impresso</b>Use no celular, no tablet ou imprima e leve no bolso do jaleco.</li>
-    </ul>
+    <p class="lead">Feito para consultar do lado do paciente, não para estudar em casa.</p>
+    <div class="cards">
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div><div><h3>Consulta em segundos</h3><p>Abre no celular, toca no nome no índice e a ficha aparece.</p></div></div>
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>Tudo sempre no mesmo lugar</h3><p>Para que serve, apresentação, preparo, administração e cuidados, na mesma ordem em todas as fichas.</p></div></div>
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><h3>Visual, sem textão</h3><p>Cores, ícones e frases curtas. Nada de apostila de 300 páginas.</p></div></div>
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div><h3>Segurança sem depender do colega</h3><p>Você confere sozinho antes de preparar, em vez de perguntar de novo.</p></div></div>
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><h3>Celular ou impresso</h3><p>Use no celular, no tablet ou imprima e leve no bolso do jaleco.</p></div></div>
+    </div>
   </div>
 </section>
 
 <!-- 4. URGÊNCIA -->
-<section class="urg">
+<section class="dark urg">
   <div class="wrap">
     <h2>Oferta especial válida hoje</h2>
-    <p>O mapa completo com todos os bônus está com o preço de lançamento. Garanta o seu antes do próximo plantão.</p>
+    <p>O guia completo com os 3 bônus está com preço de lançamento. Garanta o seu antes do próximo plantão.</p>
     <a class="btn" href="#planos">Quero aproveitar a oferta</a>
   </div>
 </section>
 
 <!-- 5. IDENTIFICAÇÃO -->
-<section>
+<section class="cream quem">
   <div class="wrap">
-    <h2>É para você se...</h2>
-    <ul class="list pain">
-      <li>Começou agora no PS, na UTI ou na sala vermelha e sente que ninguém te ensinou as drogas na prática</li>
-      <li>Na hora H fica em branco e tem vergonha de perguntar de novo</li>
-      <li>Confunde classe, princípio ativo e nome comercial</li>
-      <li>Vai fazer teste de plantão ou está no período de experiência e quer chegar seguro</li>
-      <li>Quer uma referência rápida para consultar, sem ficar procurando vídeo no YouTube no meio do plantão</li>
-    </ul>
+    <span class="eyebrow">Para quem é?</span>
+    <h2>Para quem foi feito este guia?</h2>
+    <p class="lead">Se você se vê em pelo menos um destes, o guia é para você.</p>
+    <div class="cards">
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><h3>Começou agora no PS, UTI ou sala vermelha</h3><p>E sente que ninguém te ensinou os medicamentos na prática.</p></div></div>
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></div><div><h3>Fica em branco na hora H</h3><p>E tem vergonha de perguntar a mesma coisa de novo.</p></div></div>
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 12h6M7 17h10"/><path d="M19 10l2 2-2 2"/></svg></div><div><h3>Confunde princípio ativo e nome comercial</h3><p>A prescrição fala um nome e a caixa mostra outro.</p></div></div>
+      <div class="card"><div class="bx"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h3>Vai fazer teste ou está no período de experiência</h3><p>E quer chegar seguro no primeiro plantão.</p></div></div>
+    </div>
   </div>
 </section>
 
 <!-- 6. TUDO O QUE VAI RECEBER -->
-<section class="receber">
+<section>
   <div class="wrap">
-    <h2>Tudo o que você vai receber</h2>
-    <p class="lead">Material conferido em bula oficial, pronto para consultar no plantão.</p>
-    <div class="item"><img src="img/thumb-capa.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">PRINCIPAL</span><h3>Sala Vermelha Fácil</h3><p>O mapa visual das drogas de emergência e UTI, uma ficha por droga, organizado por classe.</p></div></div>
-    <div class="item"><img src="img/thumb-ficha-1.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">ÍNDICE RÁPIDO</span><h3>Índice por classe e por nome</h3><p>Ache qualquer droga em segundos, pelo nome ou pela classe.</p></div></div>
-    <div class="item"><img src="img/thumb-ficha-2.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">FORMATO</span><h3>PDF vertical para celular</h3><p>Feito para ler na tela do celular e também para imprimir.</p></div></div>
-    <p class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Acesso imediato e 30 dias de garantia</p>
+    <span class="eyebrow">O que você recebe</span>
+    <h2>Tudo o que vem no guia</h2>
+    <p class="lead">Conferido em bula oficial, pronto para consultar no plantão.</p>
+    <div class="rec"><img src="img/thumb-capa.webp" width="84" height="126" alt="" loading="lazy"><div><span class="t">Principal</span><h3>Guia Fácil da Sala Vermelha</h3><p>35 fichas visuais, uma por medicamento, separadas por cor.</p></div></div>
+    <div class="rec"><img src="img/pag-pcr.webp" width="600" height="1298" alt="" loading="lazy"><div><span class="t">Mapas</span><h3>5 mapas por situação</h3><p>Parada cardíaca, intubação e outras: o que entra em cada passo.</p></div></div>
+    <div class="rec"><img src="img/pag-indice.webp" width="600" height="1298" alt="" loading="lazy"><div><span class="t">Índice clicável</span><h3>Ache pelo nome ou pela cor</h3><p>Toque no nome e vá direto para a ficha. PDF vertical, feito para o celular.</p></div></div>
   </div>
 </section>
 
 <!-- 7. BÔNUS -->
-<section>
-  <div class="wrap bonus">
-    <h2>Bônus do plano completo</h2>
-    <div class="item"><img src="img/thumb-ficha-3.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">BÔNUS 1</span><h3>Checklist do carrinho de emergência</h3><p>O que conferir no carrinho no começo do plantão.</p></div></div>
-    <div class="item"><img src="img/thumb-ficha-1.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">BÔNUS 2</span><h3>Tabela princípio ativo × nome comercial</h3><p>Pare de confundir o nome da prescrição com o nome da caixa.</p></div></div>
-    <div class="item"><img src="img/thumb-ficha-2.webp" width="84" height="126" alt="" loading="lazy"><div><span class="tag">BÔNUS 3</span><h3>Guia visual de cálculo de gotejamento</h3><p>O passo a passo do cálculo que mais trava a enfermagem.</p></div></div>
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">Bônus exclusivos</span>
+    <h2>Você também recebe 3 <span class="mark">bônus</span></h2>
+    <p class="lead">Inclusos de graça no plano completo, só nesta oferta.</p>
+    <div class="bonus"><span class="tagb">BÔNUS #1</span><div class="icb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8l1.5 1.5L13 7M9 13l1.5 1.5L13 12M15 8h1M15 13h1"/></svg></div><h3>Checklist do carrinho de emergência</h3><p>O que conferir no carrinho no começo do plantão, item por item.</p><div class="val"><s>De R$10,00</s><span class="gratis">GRÁTIS</span></div></div>
+    <div class="bonus"><span class="tagb">BÔNUS #2</span><div class="icb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M12 4v16"/></svg></div><h3>Tabela princípio ativo × nome comercial</h3><p>Pare de confundir o nome da prescrição com o nome da caixa.</p><div class="val"><s>De R$10,00</s><span class="gratis">GRÁTIS</span></div></div>
+    <div class="bonus"><span class="tagb">BÔNUS #3</span><div class="icb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M10 15h4"/></svg></div><h3>Guia visual de cálculo de gotejamento</h3><p>O passo a passo do cálculo que mais trava a enfermagem.</p><div class="val"><s>De R$10,00</s><span class="gratis">GRÁTIS</span></div></div>
   </div>
 </section>
 
 <!-- COMPARATIVO ALTERNATIVA CARA × PRODUTO -->
-<section class="oferta">
-  <div class="wrap" style="position:relative">
+<section class="cream">
+  <div class="wrap">
+    <span class="eyebrow">Compare</span>
     <h2>Quanto você pagaria por isso?</h2>
-    <p class="lead">Um guia de bolso impresso de medicamentos custa a partir de R$79,90, demora para chegar e não é focado na sala vermelha.</p>
-    <div class="caro"><div><b>Guia de bolso impresso</b><span>espera a entrega, centenas de remédios de rotina</span></div><div class="riscado">R$79,90</div></div>
-    <div class="seta">HOJE VOCÊ LEVA POR</div>
-    <div class="ganha">
-      <span class="fita">QUASE 70% MAIS BARATO</span>
-      <div class="nome">Sala Vermelha Fácil completo</div>
-      <div class="grande"><small>R$</small>24,90</div>
-      <p class="por">menos de <b>R$0,72 por droga</b>, pagamento único</p>
-      <ul>
-        <li>Acesso na hora, no celular</li>
-        <li>Só as drogas da sala vermelha, conferidas em bula</li>
-        <li>Mapas por situação: PCR e intubação</li>
-        <li>3 bônus inclusos</li>
-      </ul>
-      <a class="btn" href="#planos">Quero por R$24,90</a>
+    <p class="lead">Um guia de bolso impresso de medicamentos custa a partir de R$79,90.</p>
+    <div class="comp">
+      <div class="cbox caro"><h3>Guia de bolso impresso <span class="pr">R$79,90</span></h3>
+        <ul>
+          <li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d62839" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Espera a entrega pelo correio</li>
+          <li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d62839" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Centenas de remédios de rotina misturados</li>
+          <li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d62839" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Texto corrido, difícil de achar na pressa</li>
+        </ul>
+      </div>
+      <div class="cbox nosso"><h3>Guia Fácil da Sala Vermelha <span class="pr">R$24,90</span></h3>
+        <ul>
+          <li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Acesso na hora, no celular</li>
+          <li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Só os medicamentos da sala vermelha</li>
+          <li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Uma ficha visual por medicamento, achada em segundos</li>
+          <li><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Quase 70% mais barato, com 3 bônus</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -258,78 +321,116 @@ footer .brandf{color:#fff;font-weight:800;font-size:15px}
 <!-- 8. PLANOS -->
 <section id="planos">
   <div class="wrap">
-    <h2>Escolha o seu plano</h2>
-    <div class="plans">
-      <div class="plan full">
-        <span class="badge">MELHOR CUSTO-BENEFÍCIO</span>
-        <h3>Plano Completo</h3>
-        <img class="mock" src="img/mockup.webp" width="660" height="660" alt="Plano completo: mapa e bônus" loading="lazy">
+    <span class="eyebrow">Valor do investimento</span>
+    <h2>Veja tudo o que você recebe</h2>
+    <p class="lead" style="margin-bottom:34px">Escolha o seu plano e receba na hora.</p>
+    <div class="valor">
+      <span class="badge">MELHOR CUSTO-BENEFÍCIO</span>
+      <h3>Plano Completo</h3>
+      <img class="mockp" src="img/mockup.webp" width="660" height="660" alt="Plano completo: guia e bônus" loading="lazy">
+      <span class="fmt"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>FORMATO 100% DIGITAL (PDF)</span>
+      <div class="de">De <s>R$67,00</s> por apenas</div>
+      <div class="preco"><small>R$</small>24,90</div>
+      <div class="unico">Pagamento único · Acesso imediato</div>
+      <span class="econ">Você economiza R$42,10</span>
+      <div class="gar7"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Garantia incondicional de 30 dias</div>
+      <div class="resumo">
+        <div class="rt">Resumo da compra</div>
         <ul>
-          <li>Sala Vermelha Fácil (PDF)</li>
-          <li>Índice por classe e por nome</li>
-          <li>Bônus 1: Checklist do carrinho de emergência</li>
-          <li>Bônus 2: Tabela princípio ativo × nome comercial</li>
-          <li>Bônus 3: Guia visual de cálculo de gotejamento</li>
+          <li><span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Guia Fácil da Sala Vermelha (35 fichas e 5 mapas)</span><s>R$37,00</s></li>
+          <li><span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Bônus #1: Checklist do carrinho de emergência</span><s>R$10,00</s></li>
+          <li><span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Bônus #2: Tabela princípio ativo × nome comercial</span><s>R$10,00</s></li>
+          <li><span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Bônus #3: Guia visual de cálculo de gotejamento</span><s>R$10,00</s></li>
         </ul>
-        <div class="old">De R$67,00</div>
-        <div class="now">R$24,90</div>
-        <span class="save">Você economiza R$42,10</span>
-        <p class="cada">menos de <b>R$0,72 por droga</b>, pagamento único</p>
-        <p style="margin:16px 0 0"></p>
-        <a class="btn" href="#checkout-completo">Quero o plano completo<small>acesso imediato no seu e-mail</small></a>
-        <p class="gar">30 dias de garantia. Não gostou, devolvemos 100%.</p>
       </div>
-      <div class="plan basic">
-        <h3>Plano Básico</h3>
-        <ul>
-          <li>Sala Vermelha Fácil (PDF)</li>
-          <li>Índice por classe e por nome</li>
-          <li class="no">Checklist do carrinho de emergência</li>
-          <li class="no">Tabela princípio ativo × nome comercial</li>
-          <li class="no">Guia visual de cálculo de gotejamento</li>
-        </ul>
-        <div class="now">R$12,90</div>
-        <p style="font-size:13px;color:var(--muted);margin:4px 0 16px">pagamento único</p>
-        <a class="btn" href="#checkout-basico">Quero só o básico</a>
-      </div>
+      <a class="btn" href="#checkout-completo">Quero o plano completo</a>
+      <p class="safe"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura. Acesso imediato no seu e-mail.</p>
+    </div>
+
+    <div class="basico">
+      <h3>Plano Básico</h3>
+      <ul>
+        <li>Guia Fácil da Sala Vermelha (PDF)</li>
+        <li class="no">Checklist do carrinho de emergência</li>
+        <li class="no">Tabela princípio ativo × nome comercial</li>
+        <li class="no">Guia visual de cálculo de gotejamento</li>
+      </ul>
+      <div class="preco"><small>R$</small>12,90</div>
+      <div class="unico">pagamento único</div>
+      <a class="btn" href="#checkout-basico">Quero só o básico</a>
     </div>
   </div>
 </section>
 
 <!-- GARANTIA -->
-<section class="alt">
+<section class="cream">
   <div class="wrap">
-    <div class="guarantee">
-      <div class="seal"><span>30</span><small>DIAS</small></div>
-      <div><h3>Garantia de 30 dias</h3><p style="font-size:15px;color:var(--muted)">Acesse, use no plantão e, se não gostar, peça o reembolso em até 30 dias. Devolvemos 100% do valor.</p></div>
+    <div class="gar">
+      <div class="selo"><span>30</span><small>DIAS</small></div>
+      <div><h3>Garantia incondicional de 30 dias</h3><p>Acesse, use no plantão e, se não gostar por qualquer motivo, peça o reembolso em até 30 dias. Devolvemos 100% do valor, sem perguntas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO É O ACESSO -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Entrega imediata</span>
+    <h2>Como você recebe o guia?</h2>
+    <p class="lead">Sem frete e sem espera.</p>
+    <div class="passos">
+      <div class="passo"><div class="n">1</div><div><h3>Faça o pagamento</h3><p>Finalize a compra no checkout, em ambiente seguro.</p></div></div>
+      <div class="passo"><div class="n">2</div><div><h3>Receba no e-mail</h3><p>O acesso chega no e-mail da compra logo depois da confirmação.</p></div></div>
+      <div class="passo"><div class="n">3</div><div><h3>Salve no celular</h3><p>Baixe o PDF, deixe salvo e consulte no próximo plantão.</p></div></div>
     </div>
   </div>
 </section>
 
 <!-- 9. PERGUNTAS FREQUENTES -->
-<section>
+<section class="cream">
   <div class="wrap">
+    <span class="eyebrow">Dúvidas</span>
     <h2>Perguntas frequentes</h2>
-    <details><summary>Como vou receber o material?</summary><p>Logo depois da confirmação do pagamento, o acesso chega no e-mail que você usou na compra.</p></details>
+    <p class="lead">Tudo o que você precisa saber antes de garantir o seu.</p>
+    <details><summary>Como vou receber o guia?</summary><p>Logo depois da confirmação do pagamento, o acesso chega no e-mail que você usou na compra.</p></details>
     <details><summary>Posso usar no celular e imprimir?</summary><p>Sim. O PDF é vertical, feito para ler no celular, e também pode ser impresso.</p></details>
     <details><summary>Serve para técnico de enfermagem?</summary><p>Sim. Foi pensado para técnicos, enfermeiros e estudantes que estão em estágio ou começando em PS, UTI e sala vermelha.</p></details>
-    <details><summary>Já tem conteúdo de graça no YouTube. Por que comprar?</summary><p>Vídeo não dá para consultar em segundos no meio do plantão. Aqui cada droga está numa página, sempre no mesmo formato, pronta para você bater o olho.</p></details>
-    <details><summary>Qual a diferença entre o básico e o completo?</summary><p>O básico traz só o mapa das drogas. O completo traz o mapa e os 3 bônus: checklist do carrinho, tabela princípio ativo × nome comercial e guia de cálculo de gotejamento.</p></details>
-    <details><summary>O material substitui a prescrição ou o protocolo do hospital?</summary><p>Não. É um material educativo de consulta rápida. Siga sempre a prescrição médica, a bula e o protocolo da sua instituição.</p></details>
+    <details><summary>Já tem conteúdo de graça no YouTube. Por que comprar?</summary><p>Vídeo não dá para consultar em segundos no meio do plantão. Aqui cada medicamento está numa página, sempre no mesmo formato, pronta para você bater o olho.</p></details>
+    <details><summary>De onde vêm as informações?</summary><p>Cada ficha foi montada a partir da bula oficial do medicamento, com a fonte e a data da consulta no rodapé da página.</p></details>
+    <details><summary>Qual a diferença entre o básico e o completo?</summary><p>O básico traz só o guia. O completo traz o guia e os 3 bônus: checklist do carrinho, tabela princípio ativo × nome comercial e guia de cálculo de gotejamento.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 30 dias de garantia. Pede o reembolso e devolvemos 100% do valor.</p></details>
+    <details><summary>O guia substitui a prescrição ou o protocolo do hospital?</summary><p>Não. É um material educativo de consulta rápida. Siga sempre a prescrição médica, a bula e o protocolo da sua instituição.</p></details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="dark final">
+  <div class="wrap">
+    <span class="eyebrow">Aproveite a oferta</span>
+    <h2>Garanta seu guia agora pelo menor valor</h2>
+    <p class="lead">Chegue no próximo plantão sabendo onde olhar.</p>
+    <ul class="checks">
+      <li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffdc00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>35 fichas visuais e 5 mapas por situação</li>
+      <li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffdc00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>3 bônus inclusos no plano completo</li>
+      <li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffdc00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Acesso imediato no e-mail</li>
+      <li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffdc00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>30 dias de garantia incondicional</li>
+    </ul>
+    <a class="btn" href="#planos">Quero meu guia por R$24,90</a>
   </div>
 </section>
 
 <!-- 10. RODAPÉ -->
 <footer>
   <div class="wrap">
-    <div class="brandf">Sala Vermelha Fácil</div>
+    <div class="bf">Guia Fácil da Sala Vermelha</div>
     <nav>
-      <a href="mailto:suporte@salavermelhafacil.com.br">Suporte</a>
+      <a href="mailto:suporte@guiafacildasalavermelha.com.br">Suporte</a>
       <a href="termos.html">Termos de uso</a>
       <a href="reembolso.html">Política de reembolso</a>
     </nav>
-    <p>Material educativo. Não substitui prescrição, bula ou protocolo institucional.</p>
-    <p>© 2026 Sala Vermelha Fácil. Todos os direitos reservados.</p>
+    <p>Material educativo de consulta rápida. Não substitui prescrição médica, bula ou protocolo institucional.</p>
+    <p>Este site não faz parte do Facebook nem da Meta Platforms, Inc. e não é endossado por eles.</p>
+    <p>© 2026 Guia Fácil da Sala Vermelha. Todos os direitos reservados.</p>
   </div>
 </footer>
 
@@ -337,14 +438,13 @@ footer .brandf{color:#fff;font-weight:800;font-size:15px}
 (function(){
   var track=document.getElementById('track'),car=document.getElementById('carousel'),dots=document.getElementById('dots');
   var n=track.children.length,i=0,timer=null,held=false;
-  for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Página '+(k+1));(function(k){b.onclick=function(){go(k);restart();};})(k);dots.appendChild(b);}
+  for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Página '+(k+1));(function(k){b.onclick=function(){go(k);start();};})(k);dots.appendChild(b);}
   function go(k){i=(k+n)%n;track.style.transform='translateX('+(-100*i)+'%)';[].forEach.call(dots.children,function(d,j){d.className=j===i?'on':'';});}
   function start(){stop();timer=setInterval(function(){if(!held)go(i+1);},3200);}
   function stop(){if(timer)clearInterval(timer);}
-  function restart(){start();}
   var x0=null;
   car.addEventListener('pointerdown',function(e){held=true;x0=e.clientX;});
-  window.addEventListener('pointerup',function(e){if(!held)return;held=false;if(x0!==null){var dx=e.clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);}x0=null;restart();});
+  window.addEventListener('pointerup',function(e){if(!held)return;held=false;if(x0!==null){var dx=e.clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);}x0=null;start();});
   car.addEventListener('pointercancel',function(){held=false;x0=null;});
   car.addEventListener('mouseenter',function(){held=true;});
   car.addEventListener('mouseleave',function(){held=false;});
